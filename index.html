@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chess shot clock</title>
+<meta name="claude:search" content="A full-screen two-player chess clock with one huge button per player. Each player taps their half to end a turn and start the opponent's time. Runs as a shot clock that resets every move, or as a game clock with increment. Styled on the Isle of Lewis chessmen: walrus ivory and madder red halves, a Celtic plait between them, and carved figures, with a level that drains as time runs. In the last five seconds a warder appears biting his shield. Also known as a chess timer, move timer or turn timer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Cinzel:wght@500;600&display=swap">
+<style>
+:root{--green:#14292e;--ivory:#efe6d2;--ink:#2b1d15;--gold:#b8924a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:var(--green);color:var(--ink);font:500 17px/1.3 Alegreya,Georgia,serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #4aa3ff;outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="king"><path d="M10 108V66q0-17 30-18 30 1 30 18v42z"/><path class="sh" d="M46 49q24 3 24 17v42H52z"/><path d="M10 108h60M19 104V86M27 105V89M35 105V90M45 105V90M53 105V89M61 104V86" fill="none"/><path d="M23 25q-7 22-4 36l8 4 4-8h18l4 8 8-4q3-14-4-36z"/><path d="M21 34q-2 13 0 25M25 38q-2 12 0 23M59 34q2 13 0 25M55 38q2 12 0 23" fill="none"/><path d="M27 24q13-4 26 0v17q0 17-13 23-13-6-13-23z"/><path class="sh" d="M45 23q5 0 8 1v17q0 15-10 21 4-18 2-39z"/><path d="M32 45q8-5 16 0M34 50q6 3 12 0M34 52v5M38 53v7M42 53v7M46 52v5" fill="none"/><path d="M23 26 21 9l7 6 4-8 8 7 8-7 4 8 7-6-2 17q-17-6-34 0z"/><path d="M23 21q17-6 34 0" fill="none"/><path d="M5 77 75 69l1 5-70 8z"/><path d="M8 79 74 71.500" fill="none"/><path d="m17 71 4-.5 2 15-4 .5z"/><path d="M12 62q4 10 12 11 6 0 7 5-1 5-7 5-12 0-15-12zM68 60q-3 8-10 9-6 1-6 6 2 5 8 4 9-2 11-11z"/><path d="M24 78h6M24 81h5M53 73h6M53 76h6" fill="none"/><use href="#face"/></g>
+<g id="queen"><path d="M10 108V67q0-17 30-18 30 1 30 18v41z"/><path class="sh" d="M46 50q24 3 24 17v41H52z"/><path d="M10 108h60M20 104V92M29 105V94M38 105V95M47 105V94M56 104V92" fill="none"/><path d="M22 24q-8 24-6 44 24 8 48 0 2-20-6-44z"/><path d="M20 34q-3 16-2 32M60 34q3 16 2 32" fill="none"/><path d="M27 24q13-4 26 0v17q0 16-13 20-13-4-13-20z"/><path class="sh" d="M45 23q5 0 8 1v17q0 14-10 19 4-18 2-37z"/><path d="M35 51q5 2 10 0" fill="none"/><path d="M23 26 22 12l6 4 5-6 7 5 7-5 5 6 6-4-1 14q-17-6-34 0z"/><path d="M23 21q17-6 34 0" fill="none"/><path d="M68 88Q71 70 60 62q-6-5-10-15-1-5 3-4 4 1 6 7 13 9 15 20 1 10-1 18z"/><path d="M52 44q1 7 5 11M56 45q1 5 4 8" fill="none"/><path d="M12 72q4 9 18 8 20-2 40 6l-1 7q-20-6-38-5-17 0-21-10z"/><path d="M58 83q5-4 9 0l3 4q-1 6-7 5z"/><use href="#face"/></g>
+<g id="warder"><path d="M10 108V67q0-16 30-17 30 1 30 17v41z"/><path d="M24 26q-3 14 0 28h32q3-14 0-28z"/><path d="M27 25h26v17q0 13-13 15-13-2-13-15z"/><path class="sh" d="M45 24h8v18q0 10-10 14 4-16 2-32z"/><path d="M21 28Q24 13 40 1q16 12 19 27-19-6-38 0z"/><path class="sh" d="M40 1q16 12 19 27-6-2-13-3 1-13-6-24z"/><path d="M22 24q18-6 36 0" fill="none"/><path d="M16 61q24-19 48 0 1 28-24 47-25-19-24-47z"/><path class="sh" d="M40 52q14 0 24 9 1 28-24 47z"/><path d="M20 63q20-15 40 0 0 24-20 39-20-15-20-39zM40 54v48M21 74h38" fill="none"/><path d="M31 47h18v8q-9-4-18 0z"/><path d="M35.500 47v6M40 47v6M44.500 47v6" fill="none"/><path d="M70 88V32l3.500-7 3.500 7v56z"/><path d="M73.500 32v54M66 85h15" fill="none"/><path d="M66 87q8-3 14 1 1 6-4 7-8 2-10-3z"/><use href="#face"/></g>
+<g id="face"><path d="M28.500 32q5-5.500 9.500 0-4.500 4.500-9.500 0zM42 32q4.500-5.500 9.500 0-5 4.500-9.500 0z"/><circle cx="33.500" cy="32" r="1.200" style="fill:var(--pl)"/><circle cx="46.500" cy="32" r="1.200" style="fill:var(--pl)"/><path d="M28 28q5-3 9.500 0l1 3-2 10q3.500 2.500 7 0l-2-10 1-3q4.500-3 9.500 0" fill="none"/></g>
+</defs></svg>
+<style>
+.sh{fill:var(--ps);stroke:none}
+.side{flex:1 1 0;position:relative;overflow:hidden;padding:0;container-type:size;touch-action:none}
+#s0{background:#43110f;color:#f6ead2;--fill:linear-gradient(#7d2a20,#64201a);--low:linear-gradient(#b8321f,#962315);--edge:#d9a27a;--lit:#7a2c22;--pc:#a3553f;--ps:#7c3527;--pl:#2a0a07;--fr:#b8924a80;transform:rotate(180deg)}
+#s1{background:var(--ivory);color:var(--ink);--fill:linear-gradient(#e2c98f,#d6b978);--low:linear-gradient(#e08a6c,#d47555);--edge:#8f6a2c;--lit:#fffaf0;--pc:#fbf4e2;--ps:#ddcba4;--pl:#59402c;--fr:#8f6a2c80}
+.side::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,var(--lit),transparent 72%);opacity:.6}
+.side::after{content:"";position:absolute;inset:10px;border:1px solid var(--fr);border-radius:3px;outline:1px solid var(--fr);outline-offset:-5px;pointer-events:none}
+.side i{position:absolute;inset:0;background:var(--fill);transform-origin:bottom;transform:scaleY(0);border-top:2px solid var(--edge)}
+.side.low i{background:var(--low)}
+.side.out{background:var(--low)}.side.out::before{opacity:0}
+.side b{position:absolute;inset:0 0 27cqh;display:flex;justify-content:center;align-items:center;font:500 min(calc(76cqw/var(--n,2)),50cqh)/1 Cinzel,Georgia,serif;opacity:.4}
+.side b s{text-decoration:none;width:.64em;text-align:center}.side b s.p{width:.3em}
+.side svg{position:absolute;bottom:18px;left:50%;height:29cqh;transform:translateX(-50%);overflow:visible;fill:var(--pc);stroke:var(--pl);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.side.on b,.side.out b,.idle .side b{opacity:1}
+.side span{position:absolute;inset:auto 28px 24px;display:flex;justify-content:space-between;align-items:end;text-align:start}
+.side em{width:33%}.side u{width:30%;text-align:end}
+</style>
+<button class="side" id="s0"><i></i><b></b><svg viewBox="0 0 80 110" aria-hidden="true"><use href="#queen"/></svg><span><em style="font-style:normal"></em><u style="text-decoration:none"></u></span></button>
+
+<style>
+nav{flex:none;display:flex;justify-content:space-evenly;align-items:center;background:var(--green);color:var(--ivory);padding:24px 6px;border-block:1px solid var(--gold);background-image:var(--kh),var(--kh);background-repeat:repeat-x;background-position:center 3px,center calc(100% - 3px)}
+nav button{background:none;width:54px;height:54px;display:grid;place-items:center;border-radius:50%}
+nav button:disabled{opacity:.35;cursor:default}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#play{background:var(--ivory);color:var(--green)}
+#play:disabled{background:none;color:inherit}
+@media(orientation:landscape){body{flex-direction:row}nav{flex-direction:column;padding:6px 24px;border-block:0;border-inline:1px solid var(--gold);background-image:var(--kv),var(--kv);background-repeat:repeat-y;background-position:3px center,calc(100% - 3px) center}#s0{transform:none}}
+</style>
+<nav>
+<button id="reset" aria-label="Reset clocks"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></button>
+<button id="undo" aria-label="Undo last tap"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-2"/></svg></button>
+<button id="play" aria-label="Pause"></button>
+<button id="sound" aria-label="Sound"></button>
+<button id="set" aria-label="Time settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+</nav>
+<button class="side" id="s1"><i></i><b></b><svg viewBox="0 0 80 110" aria-hidden="true"><use href="#king"/></svg><span><em style="font-style:normal"></em><u style="text-decoration:none"></u></span></button>
+
+<style>
+dialog{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px;border-radius:6px;padding:24px;width:min(400px,calc(100% - 32px));max-height:calc(100% - 24px);overflow:auto;background:var(--ivory);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog h1{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:25px;line-height:1.05;margin:0}
+dialog header,.step{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog button{min-height:48px;border-radius:4px;background:#e0d4b8;padding:0 8px}
+dialog button[aria-pressed=true],#go{background:var(--green);color:var(--ivory)}
+.step{margin:10px 0}.step div{display:flex;align-items:center;gap:6px}
+.step div button{width:52px;font-size:26px;line-height:1}
+.step output{width:60px;text-align:center;font-size:24px;font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.side u,#pre{font-variant-numeric:lining-nums}
+#go{width:100%;font-weight:700;font-size:19px;margin-top:10px}
+#note{margin:0}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+<header><h1 id="dt">Time settings</h1><button id="x">Close</button></header>
+<div class="row two"><button id="mshot">Shot clock</button><button id="mgame">Game clock</button></div>
+<p id="note"></p>
+<div class="row" id="pre"></div>
+<div id="steps"></div>
+<button id="go">Start new game</button>
+</dialog>
+
+<script>
+{
+// Three-strand Celtic plait: each strand is y=sin t with depth sin 2t, drawn back to front
+{
+const W=66,n=66,q=[];
+for(let k=0;k<3;k++)for(let i=-3;i<n+3;i++){
+  const P=j=>{const t=j/n*2*Math.PI+k*2*Math.PI/3;return[j/n*W,12+7.5*Math.sin(t)]};
+  q.push([Math.sin(2*((i+.5)/n*2*Math.PI+k*2*Math.PI/3)),P(i-.35),P(i+1.35)]);
+}
+q.sort((a,b)=>a[0]-b[0]);
+const svg=v=>{
+  const c=a=>(v?[a[1],a[0]]:a).map(x=>x.toFixed(2)).join(' '),L=(a,b,w,s)=>`<path d="M${c(a)}L${c(b)}" stroke="${s}" stroke-width="${w}"/>`;
+  return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${v?16:W*.667}" height="${v?W*.667:16}" viewBox="0 0 ${v?24:W} ${v?W:24}">${q.map(([,a,b])=>L(a,b,7.6,'#14292e')+L(a,b,4.8,'#b8924a')+L(a,b,2.6,'#dcbf82')+L(a,b,.8,'#7d5f2a')).join('')}</svg>`)}")`;
+};
+document.documentElement.style.setProperty('--kh',svg(0));document.documentElement.style.setProperty('--kv',svg(1));
+}
+const $=i=>document.getElementById(i),S=[$('s0'),$('s1')],hot=window.claude?.hot;
+const PRE={shot:[10,15,30,60],game:[[3,2],[5,0],[10,5],[15,10]]};
+let cfg={mode:'shot',shot:30,min:5,inc:0,sound:true},g,prev=null,t0=0,beeped=0,ac,draft,lock;
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('chessclock')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('chessclock',JSON.stringify(cfg))}catch{}};
+const full=()=>(cfg.mode=='shot'?cfg.shot:cfg.min*60)*1000;
+// g.st: idle | run | pause | out. g.on: side whose time is running
+const fresh=()=>({st:'idle',on:-1,left:[full(),full()],moves:[0,0]});
+const left=p=>Math.max(0,g.left[p]-(g.st=='run'&&g.on==p?Date.now()-t0:0));
+const bank=()=>{if(g.st=='run'){g.left[g.on]=left(g.on);t0=Date.now()}};
+const fmt=ms=>{
+  if(ms<10000)return(Math.ceil(ms/100)/10).toFixed(1);
+  const s=Math.ceil(ms/1000);
+  return s<60?''+s:Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+};
+function audio(){try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume()}catch{}}
+function beep(f,d,v=.25){
+  if(!cfg.sound||!ac)return;
+  const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;
+  o.type='square';o.frequency.value=f;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d);
+}
+async function awake(on){
+  try{if(on&&!lock){lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null}
+  else if(!on&&lock)lock.release()}catch{}
+}
+const set=(e,k,v)=>{if(e[k]!==v)e[k]=v};
+const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>';
+const SPK='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>';
+function draw(){
+  document.body.classList.toggle('idle',g.st=='idle');
+  S.forEach((e,p)=>{
+    const ms=left(p),on=g.on==p,out=g.st=='out'&&on,low=on&&ms<=5000;
+    e.classList.toggle('on',on);e.classList.toggle('low',low);e.classList.toggle('out',out);
+    e.children[0].style.transform=`scaleY(${on?Math.min(1,ms/full()):0})`;
+    const f=fmt(ms);
+    if(e.f!==f){e.f=f;e.style.setProperty('--n',[...f].reduce((n,c)=>n+(/\d/.test(c)?.64:.3),0));e.children[1].innerHTML=[...f].map(c=>`<s${/\d/.test(c)?'':' class="p"'}>${c}</s>`).join('')}
+    const u=e.querySelector('use'),h=low||out?'#warder':p?'#king':'#queen';
+    if(u.getAttribute('href')!=h)u.setAttribute('href',h);
+    const [msg,mv]=e.children[3].children;
+    set(msg,'textContent',g.st=='idle'?'Start opponent':out?'Out of time':g.st=='pause'?(on?'Tap to resume':'Paused'):on?'Your move':'');
+    set(mv,'textContent',g.st=='idle'?'':'Moves '+g.moves[p]);
+  });
+}
+function ui(){
+  const run=g.st=='run';
+  $('play').innerHTML=run?PAUSE:PLAY;$('play').ariaLabel=run?'Pause':'Resume';
+  $('play').disabled=g.st=='idle'||g.st=='out';
+  $('reset').disabled=run||g.st=='idle';$('undo').disabled=!prev||run;
+  $('sound').innerHTML=SPK+(cfg.sound?'<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>':'<path d="m17 9.5 5 5M22 9.5l-5 5"/></svg>');
+  $('sound').ariaLabel=cfg.sound?'Mute sound':'Turn sound on';
+  awake(run);draw();
+}
+let ticking=false;
+function tick(){
+  if(g.st!='run'){ticking=false;return}
+  const ms=left(g.on),s=Math.ceil(ms/1000);
+  if(ms<=0){g.left[g.on]=0;g.st='out';beep(220,1.1,.35);navigator.vibrate?.(600);ticking=false;ui();return}
+  if(s<=5&&s!=beeped){beeped=s;beep(880,.12)}
+  draw();requestAnimationFrame(tick);
+}
+function run(){g.st='run';t0=Date.now();beeped=0;ui();if(!ticking){ticking=true;requestAnimationFrame(tick)}}
+function pause(){if(g.st!='run')return;bank();g.st='pause';ui()}
+const keep=()=>prev=structuredClone(g);
+function tap(p){
+  audio();
+  if(g.st=='out')return;
+  if(g.st=='pause'){if(p==g.on)run();return}
+  if(g.st=='run'){
+    if(p!=g.on||left(p)<=0)return;
+    bank();keep();prev.st='pause';
+    g.left[p]=cfg.mode=='shot'?full():g.left[p]+cfg.inc*1000;g.moves[p]++;
+  }else keep();
+  g.on=1-p;navigator.vibrate?.(15);beep(520,.05,.12);run();
+}
+function reset(){g=fresh();ui()}
+S.forEach((e,p)=>{
+  e.addEventListener('pointerdown',v=>{if(v.button==0)tap(p)});
+  e.addEventListener('pointerup',audio);
+  e.addEventListener('click',v=>{if(v.detail==0&&!v.pointerType)tap(p)});
+  e.addEventListener('contextmenu',v=>v.preventDefault());
+});
+addEventListener('keydown',v=>{
+  if(v.code!='Space'||v.repeat||$('dlg').open||v.target.closest?.('button'))return;
+  v.preventDefault();tap(g.st=='idle'?0:g.on);
+});
+$('play').onclick=()=>{audio();g.st=='run'?pause():run()};
+$('reset').onclick=()=>{keep();reset()};
+$('undo').onclick=()=>{g=prev;prev=null;ui()};
+$('sound').onclick=()=>{cfg.sound=!cfg.sound;audio();save();ui();beep(520,.08)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&g.st=='run')awake(true)});
+
+function form(){
+  const sh=draft.mode=='shot';
+  $('mshot').ariaPressed=sh;$('mgame').ariaPressed=!sh;
+  $('note').textContent=sh?'Each player gets the same time for every move. It resets when they tap.':'Each player has one total for the whole game, plus any increment after each move.';
+  $('pre').innerHTML=PRE[draft.mode].map((v,i)=>`<button data-i="${i}" aria-pressed="${sh?draft.shot==v:draft.min==v[0]&&draft.inc==v[1]}">${sh?v+' s':v[0]+' + '+v[1]}</button>`).join('');
+  $('steps').innerHTML=(sh?[['shot','Seconds per move',5,5,600]]:[['min','Minutes each',1,1,180],['inc','Increment, seconds',1,0,60]])
+    .map(([k,l,s,a,b])=>`<div class="step">${l}<div>${[-1,1].map(d=>`<button data-k="${k}" data-d="${d*s}" data-a="${a}" data-b="${b}" aria-label="${d<0?'Less':'More'}: ${l}">${d<0?'−':'+'}</button>`).join(`<output>${draft[k]}</output>`)}</div></div>`).join('');
+}
+$('set').onclick=()=>{pause();draft={...cfg};form();$('dlg').showModal()};
+$('x').onclick=()=>$('dlg').close();
+$('mshot').onclick=()=>{draft.mode='shot';form()};
+$('mgame').onclick=()=>{draft.mode='game';form()};
+$('pre').onclick=v=>{const b=v.target.closest('button');if(!b)return;const p=PRE[draft.mode][b.dataset.i];draft.mode=='shot'?draft.shot=p:[draft.min,draft.inc]=p;form()};
+$('steps').onclick=v=>{
+  const d=v.target.closest('button')?.dataset;if(!d)return;
+  draft[d.k]=Math.min(+d.b,Math.max(+d.a,draft[d.k]+ +d.d));form();
+  $('steps').querySelector(`[data-k="${d.k}"][data-d="${d.d}"]`).focus();
+};
+$('go').onclick=()=>{cfg={...draft};save();prev=null;reset();$('dlg').close()};
+
+hot?.snapshot?.(()=>{const c=structuredClone(g);if(c.st=='run'){c.left[c.on]=left(c.on);c.st='pause'}return{g:c,cfg}});
+const start=d=>{if(d?.cfg)cfg=d.cfg;g=d?.g||fresh();ui()};
+g=fresh();ui();
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
